@@ -1,0 +1,5 @@
+index,variant,images,instances,precision,recall,mAP50,mAP50_95,source_log
+0,le_only,2563,7707,0.722,0.602,0.663,0.403,variant_0.log
+1,le_ce_no_gate,2563,7707,0.712,0.591,0.652,0.396,variant_1.log
+2,le_ce_gated,2563,7707,0.737,0.589,0.662,0.402,variant_2.log
+3,full,2563,7707,0.735,0.593,0.662,0.402,variant_3.log

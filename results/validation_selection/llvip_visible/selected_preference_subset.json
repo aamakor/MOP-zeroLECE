@@ -1,0 +1,111 @@
+{
+  "selection_split": "validation",
+  "test_split_accessed": false,
+  "architecture": "yolo11n",
+  "model_path": "./experiments/llvip_visible/raw_detector/yolo/training/raw_only/yolo11/weights/best.pt",
+  "objectives": [
+    "TV",
+    "SPA",
+    "COL",
+    "EXP",
+    "CONT",
+    "DET"
+  ],
+  "candidate_preferences": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      -1.0,
+      0.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      0.0,
+      -1.0,
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0,
+      -1.0
+    ],
+    [
+      -1.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0
+    ]
+  ],
+  "initial_solution": "P0",
+  "selection_metric": "mAP50",
+  "epsilon": 0.001,
+  "raw_only_eligible": false,
+  "selection_requires_pareto": true,
+  "best_validation_value": 0.9278476238250732,
+  "selected_validation_value": 0.9278476238250732,
+  "selected_views": [
+    "P4"
+  ],
+  "fusion_views": [
+    "Raw",
+    "P4"
+  ],
+  "selected_preferences": [
+    [
+      -1.0,
+      -1.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.0
+    ]
+  ],
+  "selected_objectives": [
+    [
+      "TV",
+      "SPA",
+      "DET"
+    ]
+  ],
+  "selected_checkpoints": [
+    "./experiments/llvip_visible/pareto/enhancement/checkpoints/corr_3_4.pth"
+  ],
+  "marginal_contributions_available": true,
+  "all_view_metrics": {
+    "budget": 5,
+    "views": "P0;P1;P2;P3;P4",
+    "fusion_views": "Raw;P0;P1;P2;P3;P4",
+    "mAP50": 0.9151669144630432,
+    "mAP50_95": 0.5101357698440552,
+    "precision": 0.9742753623188406,
+    "recall": 0.6337497053971247,
+    "recovered_GT": 8067,
+    "false_positives": 213
+  },
+  "raw_baseline_metrics": {
+    "budget": 0,
+    "views": "",
+    "fusion_views": "Raw",
+    "mAP50": 0.9371747374534607,
+    "mAP50_95": 0.5757248401641846,
+    "precision": 0.8976682934386861,
+    "recall": 0.9103621651347317,
+    "recovered_GT": 11588,
+    "false_positives": 1321
+  },
+  "wbf": {
+    "iou": 0.55,
+    "candidate_score": 0.001,
+    "equal_weights": true,
+    "class_wise": true
+  }
+}

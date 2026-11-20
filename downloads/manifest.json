@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "archives": [
+    {
+      "name": "mop-zerolece-checkpoints.zip",
+      "required_for": "retraining and inference from released checkpoints",
+      "url": "TO_BE_ADDED",
+      "sha256": "TO_BE_ADDED",
+      "size_bytes": null,
+      "extract_to": "."
+    },
+    {
+      "name": "mop-zerolece-enhanced-images.zip",
+      "required_for": "detector evaluation without rerunning enhancement",
+      "url": "TO_BE_ADDED",
+      "sha256": "TO_BE_ADDED",
+      "size_bytes": null,
+      "extract_to": "."
+    },
+    {
+      "name": "mop-zerolece-prediction-cache.zip",
+      "required_for": "optional WBF reproduction without rerunning detector inference",
+      "url": "TO_BE_ADDED",
+      "sha256": "TO_BE_ADDED",
+      "size_bytes": null,
+      "extract_to": "."
+    },
+    {
+      "name": "mop-zerolece-baseline-outputs.zip",
+      "required_for": "recomputing the external LLIE comparisons in Tables 7 and 8",
+      "url": "TO_BE_ADDED",
+      "sha256": "TO_BE_ADDED",
+      "size_bytes": null,
+      "extract_to": "."
+    },
+    {
+      "name": "mop-zerolece-paper-results.zip",
+      "required_for": "offline inspection of compact paper tables, figures, split IDs, and validation evidence",
+      "url": "TO_BE_ADDED",
+      "sha256": "TO_BE_ADDED",
+      "size_bytes": null,
+      "extract_to": "."
+    }
+  ]
+}
+

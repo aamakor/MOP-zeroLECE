@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.env
+.venv/
+venv/
+
+# Raw and generated data are restored separately.
+datasets/
+enhanced_images/
+prediction_cache/
+checkpoints/
+runs/
+outputs/
+*.pt
+*.pth
+*.ckpt
+
+# Preserve documentation and placeholders.
+!data/
+!data/**
+!downloads/
+!downloads/**
+!results/
+!results/**
+

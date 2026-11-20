@@ -1,0 +1,7 @@
+budget,views,fusion_views,mAP50,mAP50_95,precision,recall,recovered_GT,false_positives,preferences,selected_objectives,checkpoints
+0,,Raw,0.8467576503753662,0.6014253497123718,0.7483545078830552,0.8297691785471826,4889,1644,[],[],[]
+1,P0,Raw;P0,0.8168012499809265,0.5611385107040405,0.8714285714285714,0.641887304820095,3782,558,[null],[[]],"[""./experiments/exdark/pareto/enhancement/checkpoints/init_49.pth""]"
+1,P1,Raw;P1,0.819478452205658,0.5607249736785889,0.8784543325526932,0.6366259334691107,3751,519,"[[0.0, -1.0, 0.0, -1.0, 0.0, -1.0]]","[[""SPA"", ""EXP"", ""DET""]]","[""./experiments/exdark/pareto/enhancement/checkpoints/corr_0_4.pth""]"
+1,P2,Raw;P2,0.8185230493545532,0.5617722868919373,0.8707451701931923,0.6425661914460286,3786,562,"[[-1.0, 0.0, -1.0, 0.0, 0.0, -1.0]]","[[""TV"", ""COL"", ""DET""]]","[""./experiments/exdark/pareto/enhancement/checkpoints/corr_1_3.pth""]"
+1,P3,Raw;P3,0.8178997039794922,0.562139630317688,0.8700760193503801,0.6410386965376782,3777,564,"[[0.0, 0.0, 0.0, 0.0, -1.0, -1.0]]","[[""CONT"", ""DET""]]","[""./experiments/exdark/pareto/enhancement/checkpoints/corr_2_0.pth""]"
+1,P4,Raw;P4,0.819861888885498,0.5637467503547668,0.8741614619477215,0.641378139850645,3779,544,"[[-1.0, -1.0, 0.0, 0.0, 0.0, -1.0]]","[[""TV"", ""SPA"", ""DET""]]","[""./experiments/exdark/pareto/enhancement/checkpoints/corr_3_1.pth""]"

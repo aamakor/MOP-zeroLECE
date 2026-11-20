@@ -1,0 +1,179 @@
+# MOP-ZeroLECE
+
+Code and compact reproducibility artifacts for detection-aware low-light enhancement with Pareto and fixed-exposure representations.
+
+This repository supports the paper's reported experiments on ExDark, DARK FACE, and LLVIP-visible. Raw datasets, enhanced-image collections, model checkpoints, and prediction caches are intentionally stored outside Git because of their size and licensing constraints.
+
+## What is included
+
+- Enhancement, detection, fusion, validation-selection, ablation, and plotting code under `src/`.
+- Consolidated tables and figures used in the paper under `results/`.
+- Exact train/validation split identifiers under `data/splits/`.
+- Dataset directory placeholders and preparation guidance.
+- A download manifest for externally hosted checkpoints and generated artifacts.
+
+NOD and unrelated exploratory results are not part of this release.
+
+## Paper artifacts
+
+The main-paper image-diagnostic figure reports ExDark. Corresponding DARK FACE and LLVIP-visible panels are retained for the appendix. The following mapping covers Figure 1 and Tables 1--5; additional appendix tables are documented in [`results/README.md`](results/README.md).
+
+| Paper item | Claim supported | Committed source artifact | Regeneration code |
+|---|---|---|---|
+| Figure 1 | Image diagnostics for Pareto and fixed-exposure representations; ExDark is used in the main paper | `results/paper/tables/image_quality_metrics.csv` | `src/plot_quality_utility.py`, `src/plot_image_quality_and_complementarity.py` |
+| Table 1 | Object-level complementary recovery under the shared YOLO11n detector | `results/paper/tables/yolo11n/shared_detector_exclusivity.csv` | `src/generate_paper_tables.py`, `src/plot_shared_complementarity.py` |
+| Table 2 | YOLO11n and RT-DETR-L downstream performance under method-specific and shared-detector protocols | `results/paper/tables/downstream_protocol_comparison.csv` | `src/generate_paper_tables.py` |
+| Table 3 | Validation-set comparison of WBF, NMS, and Soft-NMS | `results/fusion_comparison/*/fusion_comparison_summary.csv` | `src/compare_fusion_methods.py` |
+| Table 4 | WBF retention, precision, recall, and false positives per image | `results/paper/tables/yolo11n/fusion_retention.csv` | `src/quantify_seed_wbf_gap.py`, `src/generate_paper_tables.py` |
+| Table 5 | LE-CE architecture ablation on ExDark | `results/architecture_ablation/` | `src/architecture_ablation.py`, `src/ablation_model.py` |
+
+The committed CSV files contain the unrounded values behind the manuscript. Figure and table regeneration does not require copying the original multi-gigabyte experiment tree into Git.
+
+The validation-guided Pareto representation selection was conducted on the validation split without test-set access. With the paper configuration, the selected views were:
+
+| Dataset | Selected view | Fusion views |
+|---|---:|---|
+| ExDark | `P4` | Raw + P4 |
+| DARK FACE | `P1` | Raw + P1 |
+| LLVIP-visible | `P4` | Raw + P4 |
+
+The full selection evidence is retained in `results/validation_selection/`, including individual-view scores, subset search, marginal contributions, and the selected preference metadata.
+
+## Installation
+
+Python 3.10 or 3.11 is recommended.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+For exact CUDA-enabled PyTorch installation, follow the PyTorch instructions matching the local CUDA runtime before installing the remaining requirements.
+
+## Datasets
+
+Download ExDark, DARK FACE, and LLVIP from their official providers. The raw images are not redistributed here. Follow [`data/README.md`](data/README.md), then place the data under:
+
+```text
+datasets/exdark/
+datasets/dark_face/
+datasets/llvip_visible/
+```
+
+The paper split counts are:
+
+| Dataset | Train | Validation | Test |
+|---|---:|---:|---:|
+| ExDark | 3,000 | 1,800 | 2,563 |
+| DARK FACE | 3,187 | 1,913 | 900 |
+| LLVIP-visible | 7,515 | 4,510 | 3,463 |
+
+## External artifacts
+
+Large generated artifacts are described in `downloads/manifest.json`. They are separated by purpose so users can download only what their reproduction level requires:
+
+| Archive | Contents | Needed for |
+|---|---|---|
+| `mop-zerolece-checkpoints.zip` | Pareto and exposure enhancement checkpoints, ExDark architecture-ablation checkpoints, and successful YOLO11n/RT-DETR-L `best.pt` detector weights | Inference from released models and checkpoint-based evaluation |
+| `mop-zerolece-enhanced-images.zip` | Five Pareto and five fixed-exposure image views for ExDark, DARK FACE, and LLVIP-visible | Detector evaluation without rerunning enhancement |
+| `mop-zerolece-prediction-cache.zip` | Saved detector predictions used by validation-guided selection | Optional selection/WBF analysis without repeating inference |
+| `mop-zerolece-baseline-outputs.zip` | Zero-DCE, Zero-DCE++, EnlightenGAN, and Retinexformer outputs | Recomputing the external LLIE comparisons used by Tables 7 and 8 |
+| `mop-zerolece-paper-results.zip` | Compact paper tables, figures, split IDs, and validation evidence | Offline inspection of the reported paper results |
+
+The archive sources are recorded in `downloads/manifests/`. Create the upload-ready archives from the complete research tree with:
+
+```bash
+python downloads/create_zip_archives.py \
+  /path/to/MOP_zeroLECE \
+  /path/to/MOP-zeroLECE-archives
+```
+
+The script writes one Zip64 `.zip` file and one `.sha256` checksum per archive. The enhanced-image and baseline archives are large because image formats are already compressed. Keep the archives outside the Git repository.
+
+After uploading each archive to Google Drive, Zenodo, OSF, or institutional storage, replace its `TO_BE_ADDED` URL, checksum, and byte count in `downloads/manifest.json`.
+
+To download manually, obtain the desired archive from its published URL. To restore it, verify the checksum and extract at the repository root so the original relative paths are recreated.
+
+```bash
+python -m zipfile -e mop-zerolece-checkpoints.zip .
+python -m zipfile -e mop-zerolece-enhanced-images.zip .
+```
+
+Always verify the published SHA-256 checksum before extraction:
+
+```bash
+sha256sum mop-zerolece-checkpoints.zip
+```
+
+Checkpoints are required for direct inference. Enhanced-image archives avoid rerunning enhancement. Prediction caches are optional and support WBF analysis without repeating detector inference.
+
+## Reproduction levels
+
+### 1. Inspect reported results
+
+The compact aggregate CSV files required to inspect Figure 1 and Tables 1--11 are committed in `results/`. Reading these results does not require raw images or checkpoints.
+
+### 2. Regenerate Figures and Tables 1--5
+
+The principal reporting commands are exposed by the following scripts. Use `--help` to inspect dataset, architecture, seed, package, and output arguments before execution:
+
+```bash
+python src/generate_paper_tables.py --help
+python src/plot_quality_utility.py --help
+python src/plot_shared_complementarity.py --help
+python src/plot_wbf_sensitivity_heatmap.py --help
+python src/compare_fusion_methods.py --help
+python src/architecture_ablation.py --help
+```
+
+For Figure 1, use ExDark for the main-paper panel and generate DARK FACE and LLVIP-visible counterparts for the appendix. Tables 1, 2, and 4 are formatted from the retained aggregate CSV files; Table 3 uses the three dataset-specific fusion summaries; Table 5 uses the retained ExDark architecture-ablation summaries.
+
+### 3. Re-evaluate released outputs
+
+Download the enhanced-image and checkpoint archives, prepare the official datasets, and use the evaluation and plotting entry points:
+
+```bash
+python src/evaluate_enhancement_quality.py --help
+python src/compare_fusion_methods.py --help
+python src/cross_method_exclusivity.py --help
+```
+
+### 4. Retrain the full pipeline
+
+Prepare a dataset, train the Raw detector, train Pareto and fixed-exposure enhancement representations, run seeded detector experiments, and finally generate WBF and complementarity summaries. The principal entry points are:
+
+```bash
+python src/prepare_lowlight_dataset.py --help
+python src/train_raw_detector.py --help
+python src/enhancement_main.py --help
+python src/yolo_seed_runs.py --help
+python src/rtdetr_pipeline.py --help
+python src/shared_detector_experiment.py --help
+python src/validation_guided_view_selection.py --help
+```
+
+Run validation-guided selection only on the validation split. Test data must remain inaccessible until the representation subset and fusion settings have been fixed.
+
+## Result interpretation
+
+- `Raw` is the unenhanced input view.
+- `P0`--`P4` are five Pareto enhancement representations.
+- `Exposure_0.35`--`Exposure_0.65` are fixed-exposure control representations.
+- Method-specific detectors are trained for one representation family.
+- The shared detector is trained with Raw, Pareto, and exposure views.
+- WBF combines predictions after detector inference; it does not combine images.
+- Reported means and standard deviations use three detector seeds unless a retained artifact states otherwise.
+
+## Reproducibility notes
+
+- Aggregate CSV files store values before manuscript rounding.
+- Random seeds, confidence thresholds, IoU thresholds, detector protocol, and split are recorded in retained artifacts.
+- GPU, CUDA, and library-version differences can introduce small numerical differences.
+- External LLIE baseline outputs are required to recompute Tables 7 and 8 from images.
+
+## Citation and license
+
+Citation metadata and the software license will be added after the paper's final bibliographic information and the author's license choice are confirmed.
+

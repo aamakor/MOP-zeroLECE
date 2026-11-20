@@ -1,0 +1,7 @@
+budget,views,fusion_views,mAP50,mAP50_95,precision,recall,recovered_GT,false_positives,preferences,selected_objectives,checkpoints
+0,,Raw,0.47641608119010925,0.1959560066461563,0.6937827419195414,0.43672224987555996,7019,3098,[],[],[]
+1,P0,Raw;P0,0.4504183232784271,0.17321965098381042,0.8610426929392446,0.2610129417620707,4195,677,[null],[[]],"[""./experiments/dark_face/pareto/enhancement/checkpoints/init_49.pth""]"
+1,P1,Raw;P1,0.4529750645160675,0.17279821634292603,0.8668769716088328,0.256470881035341,4122,633,"[[0.0, -1.0, 0.0, -1.0, 0.0, -1.0]]","[[""SPA"", ""EXP"", ""DET""]]","[""./experiments/dark_face/pareto/enhancement/checkpoints/corr_0_4.pth""]"
+1,P2,Raw;P2,0.44982925057411194,0.1711663007736206,0.8599708272556783,0.25678198108511696,4127,672,"[[-1.0, 0.0, -1.0, 0.0, 0.0, -1.0]]","[[""TV"", ""COL"", ""DET""]]","[""./experiments/dark_face/pareto/enhancement/checkpoints/corr_1_4.pth""]"
+1,P3,Raw;P3,0.4480349123477936,0.17103427648544312,0.8546391752577319,0.2579019412643106,4145,705,"[[0.0, 0.0, 0.0, 0.0, -1.0, -1.0]]","[[""CONT"", ""DET""]]","[""./experiments/dark_face/pareto/enhancement/checkpoints/corr_2_0.pth""]"
+1,P4,Raw;P4,0.4398125112056732,0.16636963188648224,0.8315089913995309,0.26468392234942756,4254,862,"[[-1.0, -1.0, 0.0, 0.0, 0.0, -1.0]]","[[""TV"", ""SPA"", ""DET""]]","[""./experiments/dark_face/pareto/enhancement/checkpoints/corr_3_4.pth""]"

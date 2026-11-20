@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+matplotlib
+Pillow
+opencv-python
+tqdm
+torch
+torchvision
+torchmetrics
+ultralytics
+ensemble-boxes
+
