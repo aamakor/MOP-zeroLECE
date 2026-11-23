@@ -76,7 +76,7 @@ def prepare_items(train_root, test_root, annotation_root, split_dir, val_ratio, 
 
     items = []
     for path in train_images + test_images:
-        # This is a grouping key: a class for older datasets and a camera for NOD.
+        # This is the source dataset's grouping key (for example, a class folder).
         group_name = path.parent.name
         annotation = find_annotation(annotation_root, group_name, path)
         if annotation is None:

@@ -1,4 +1,17 @@
-"""Select Pareto and Exposure WBF views on validation, then test once."""
+"""Evaluate validation-guided shared-detector WBF subsets.
+
+For each shared-detector seed, this script searches every non-empty Pareto and
+Exposure view subset on the validation split. It retains the best subset of each
+method at every view budget using mAP50:95, chooses one common budget from the
+mean Pareto/Exposure validation score, and evaluates the two frozen subsets once
+on the test split. Raw is included in every WBF candidate.
+
+This controlled experiment tests whether removing weak or redundant views helps
+WBF preserve the complementary detections available in Pareto representations,
+while giving the Exposure control the same number of enhanced views. It answers:
+Can WBF use Pareto complementarity better after weak or redundant views are
+removed, and does Pareto outperform an equally budgeted Exposure control?
+"""
 
 import argparse
 import gc

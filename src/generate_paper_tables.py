@@ -14,7 +14,6 @@ DISPLAY_NAMES = {
     "exdark": "ExDark",
     "dark_face": "DarkFace",
     "llvip_visible": "LLVIP",
-    "nod": "NOD",
 }
 
 
@@ -308,7 +307,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--experiments-root", type=Path, default=ROOT / "experiments")
     parser.add_argument("--datasets", nargs="+",
-                        default=["exdark", "dark_face", "llvip_visible", "nod"])
+                        default=["exdark", "dark_face", "llvip_visible"])
     parser.add_argument("--confidences", type=float, nargs="+",
                         default=[0.10, 0.25, 0.40, 0.50])
     parser.add_argument("--principal-confidence", type=float, default=0.25)

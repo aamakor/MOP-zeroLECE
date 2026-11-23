@@ -4,41 +4,41 @@
     {
       "name": "mop-zerolece-checkpoints.zip",
       "required_for": "retraining and inference from released checkpoints",
-      "url": "TO_BE_ADDED",
-      "sha256": "TO_BE_ADDED",
-      "size_bytes": null,
+      "url": "https://doi.org/10.5281/zenodo.24410324",
+      "sha256": "a23e64b494b01f31c6ed89bb60434281d21c119997e3f72e6336405f48a8edfd",
+      "size_bytes": 2693644698,
       "extract_to": "."
     },
     {
       "name": "mop-zerolece-enhanced-images.zip",
       "required_for": "detector evaluation without rerunning enhancement",
-      "url": "TO_BE_ADDED",
-      "sha256": "TO_BE_ADDED",
-      "size_bytes": null,
+      "url": "https://doi.org/10.5281/zenodo.24410324",
+      "sha256": "2dd24804a816cf13d1bf861f66a1d1855c8dfd294b28212857e66a58069fd4af",
+      "size_bytes": 46094813979,
       "extract_to": "."
     },
     {
       "name": "mop-zerolece-prediction-cache.zip",
       "required_for": "optional WBF reproduction without rerunning detector inference",
-      "url": "TO_BE_ADDED",
-      "sha256": "TO_BE_ADDED",
-      "size_bytes": null,
+      "url": "https://doi.org/10.5281/zenodo.24410324",
+      "sha256": "5937bd298bd2a16a86ee40fe0dbd2ab21c742e234b8e15910abd75c7609666bb",
+      "size_bytes": 681885185,
       "extract_to": "."
     },
     {
       "name": "mop-zerolece-baseline-outputs.zip",
       "required_for": "recomputing the external LLIE comparisons in Tables 7 and 8",
-      "url": "TO_BE_ADDED",
-      "sha256": "TO_BE_ADDED",
-      "size_bytes": null,
+      "url": "https://doi.org/10.5281/zenodo.24410324",
+      "sha256": "8fb70c0ea72ca338772c278eeeec4c8110e0265f8cc767df9e76d4879caaaa76",
+      "size_bytes": 33581650277,
       "extract_to": "."
     },
     {
       "name": "mop-zerolece-paper-results.zip",
       "required_for": "offline inspection of compact paper tables, figures, split IDs, and validation evidence",
-      "url": "TO_BE_ADDED",
-      "sha256": "TO_BE_ADDED",
-      "size_bytes": null,
+      "url": "https://doi.org/10.5281/zenodo.24410324",
+      "sha256": "e9f8f44e8695f88551ca29cd9ee0532388b09172528cdf55ac55241426e7f04e",
+      "size_bytes": 6356452,
       "extract_to": "."
     }
   ]

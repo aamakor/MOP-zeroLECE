@@ -6,13 +6,11 @@ This repository supports the paper's reported experiments on ExDark, DARK FACE, 
 
 ## What is included
 
-- Enhancement, detection, fusion, validation-selection, ablation, and plotting code under `src/`.
+- Enhancement, detection, fusion, validation-selection, ablation, and plotting code under [`src/`](src/README.md), with a guide to every source file.
 - Consolidated tables and figures used in the paper under `results/`.
 - Exact train/validation split identifiers under `data/splits/`.
 - Dataset directory placeholders and preparation guidance.
 - A download manifest for externally hosted checkpoints and generated artifacts.
-
-NOD and unrelated exploratory results are not part of this release.
 
 ## Paper artifacts
 
@@ -29,13 +27,27 @@ The main-paper image-diagnostic figure reports ExDark. Corresponding DARK FACE a
 
 The committed CSV files contain the unrounded values behind the manuscript. Figure and table regeneration does not require copying the original multi-gigabyte experiment tree into Git.
 
-The validation-guided Pareto representation selection was conducted on the validation split without test-set access. With the paper configuration, the selected views were:
+The validation-guided Pareto representation selection was conducted by
+`src/select_pareto_preferences.py` on the validation split without test-set
+access. The script uses the frozen Raw-trained YOLO11n detector, evaluates
+Raw-plus-Pareto subsets with fixed WBF settings, and applies the paper's
+validation mAP50, representation-budget, tolerance, and false-positive
+tie-breaking rule. With the paper configuration, it selected:
 
 | Dataset | Selected view | Fusion views |
 |---|---:|---|
 | ExDark | `P4` | Raw + P4 |
 | DARK FACE | `P1` | Raw + P1 |
 | LLVIP-visible | `P4` | Raw + P4 |
+
+The exact selection records are retained as
+`results/validation_selection/<dataset>/selected_preference_subset.json`; the
+accompanying subset-search, individual-view, and marginal-contribution CSV files
+provide the remaining evidence for Algorithm 1. The separate
+`src/evaluate_shared_detector_wbf_subsets.py` script runs the later controlled
+shared-detector WBF subset experiment: it checks whether excluding weak or
+redundant views improves Pareto fusion, with Exposure selected at the same view
+budget. It is not the source of this P4/P1/P4 table.
 
 The full selection evidence is retained in `results/validation_selection/`, including individual-view scores, subset search, marginal contributions, and the selected preference metadata.
 
@@ -72,7 +84,11 @@ The paper split counts are:
 
 ## External artifacts
 
-Large generated artifacts are described in `downloads/manifest.json`. They are separated by purpose so users can download only what their reproduction level requires:
+The complete reproducibility archive collection is published on Zenodo:
+**[MOP-zeroLECE archives (DOI: 10.5281/zenodo.24410324)](https://doi.org/10.5281/zenodo.24410324)**.
+Large generated artifacts are described in `downloads/manifest.json`. They are
+separated by purpose so users can download only what their reproduction level
+requires:
 
 | Archive | Contents | Needed for |
 |---|---|---|
@@ -92,7 +108,8 @@ python downloads/create_zip_archives.py \
 
 The script writes one Zip64 `.zip` file and one `.sha256` checksum per archive. The enhanced-image and baseline archives are large because image formats are already compressed. Keep the archives outside the Git repository.
 
-After uploading each archive to Google Drive, Zenodo, OSF, or institutional storage, replace its `TO_BE_ADDED` URL, checksum, and byte count in `downloads/manifest.json`.
+The Zenodo DOI, SHA-256 checksum, and byte count for every archive are recorded
+in `downloads/manifest.json`.
 
 To download manually, obtain the desired archive from its published URL. To restore it, verify the checksum and extract at the repository root so the original relative paths are recreated.
 
@@ -151,7 +168,7 @@ python src/enhancement_main.py --help
 python src/yolo_seed_runs.py --help
 python src/rtdetr_pipeline.py --help
 python src/shared_detector_experiment.py --help
-python src/validation_guided_view_selection.py --help
+python src/evaluate_shared_detector_wbf_subsets.py --help
 ```
 
 Run validation-guided selection only on the validation split. Test data must remain inaccessible until the representation subset and fusion settings have been fixed.
@@ -174,6 +191,10 @@ Run validation-guided selection only on the validation split. Test data must rem
 - External LLIE baseline outputs are required to recompute Tables 7 and 8 from images.
 
 ## Citation and license
+
+For the released checkpoints, generated images, prediction caches, baseline
+outputs, and paper-result package, cite the Zenodo archive collection:
+[10.5281/zenodo.24410324](https://doi.org/10.5281/zenodo.24410324).
 
 Citation metadata and the software license will be added after the paper's final bibliographic information and the author's license choice are confirmed.
 

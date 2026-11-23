@@ -1,17 +1,14 @@
-"""Prepare DARK FACE, LLVIP-visible, or annotated NOD images."""
+"""Prepare DARK FACE or LLVIP-visible images."""
 
 import argparse
-import json
 import random
 import shutil
 import zipfile
-from collections import defaultdict
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 
 EXTS = {".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG"}
-NOD_CLASSES = ("person", "bicycle", "car")
 
 
 def write_split_ids(train_ids, val_ids, split_dir):
@@ -110,105 +107,10 @@ def llvip(archive, output, val_ratio, seed):
     write_random_splits(train_out, output / "splits", val_ratio, seed)
 
 
-def coco_records(annotation_path):
-    data = json.loads(annotation_path.read_text())
-    categories = {item["id"]: item["name"] for item in data["categories"]}
-    unexpected = set(categories.values()) - set(NOD_CLASSES)
-    if unexpected:
-        raise ValueError(f"Unexpected NOD classes in {annotation_path}: {sorted(unexpected)}")
-    by_image = defaultdict(list)
-    for annotation in data["annotations"]:
-        name = categories.get(annotation["category_id"])
-        if name not in NOD_CLASSES:
-            continue
-        x, y, width, height = map(float, annotation["bbox"])
-        if width > 0 and height > 0:
-            by_image[annotation["image_id"]].append(
-                f"{name} {x} {y} {width} {height}")
-    records = []
-    for image in data["images"]:
-        boxes = by_image.get(image["id"], [])
-        if not boxes:
-            raise ValueError(f"Annotated split contains no boxes for {image['file_name']}")
-        records.append((Path(image["file_name"]).stem, boxes))
-    return records
-
-
-def nod(source, output):
-    """Extract only annotated Nikon/Sony JPEGs using official NOD splits."""
-    annotation_root = source / "RAW-NOD" / "annotations"
-    cameras = {
-        "Nikon": (source / "Nikon750.zip", "rawpy_new_Nikon750"),
-        "Sony": (source / "Sony_RX100m7.zip", "rawpy_new_Sony_RX100m7"),
-    }
-    train_ids, val_ids, test_ids = set(), set(), set()
-    image_counts = defaultdict(int)
-    box_counts = defaultdict(int)
-
-    for camera, (archive, annotation_prefix) in cameras.items():
-        if not archive.is_file():
-            raise FileNotFoundError(archive)
-        camera_annotations = annotation_root / camera
-        paths = {split: camera_annotations / f"{annotation_prefix}_{split}.json"
-                 for split in ("train", "val", "test")}
-        for path in paths.values():
-            if not path.is_file():
-                raise FileNotFoundError(path)
-
-        with zipfile.ZipFile(archive) as zf:
-            members = {}
-            for info in zf.infolist():
-                path = Path(info.filename)
-                if not info.is_dir() and path.suffix in EXTS:
-                    if path.stem in members:
-                        raise ValueError(f"Duplicate image stem in {archive}: {path.stem}")
-                    members[path.stem] = info
-
-            for official_split in ("train", "val", "test"):
-                records = coco_records(paths[official_split])
-                missing = [stem for stem, _ in records if stem not in members]
-                if missing:
-                    raise FileNotFoundError(
-                        f"{len(missing)} annotated {camera} images are absent from {archive}; "
-                        f"first missing stem: {missing[0]}")
-                image_pool = "test" if official_split == "test" else "train"
-                split_ids = {"train": train_ids, "val": val_ids,
-                             "test": test_ids}[official_split]
-                for stem, boxes in records:
-                    info = members[stem]
-                    filename = f"{stem}{Path(info.filename).suffix}"
-                    target = output / "images" / image_pool / camera / filename
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    if not target.is_file() or target.stat().st_size != info.file_size:
-                        with zf.open(info) as src, target.open("wb") as dst:
-                            shutil.copyfileobj(src, dst)
-                    gt = output / "Groundtruth" / camera / f"{stem}.txt"
-                    gt.parent.mkdir(parents=True, exist_ok=True)
-                    gt.write_text("\n".join(boxes) + "\n")
-                    split_ids.add(f"{camera}/{stem}")
-                    image_counts[official_split] += 1
-                    box_counts[official_split] += len(boxes)
-
-    if train_ids & val_ids or train_ids & test_ids or val_ids & test_ids:
-        raise ValueError("Official NOD splits overlap after camera-qualified IDs.")
-    write_split_ids(train_ids, val_ids, output / "splits")
-    (output / "classes.txt").write_text("\n".join(NOD_CLASSES) + "\n")
-    manifest = {
-        "dataset": "NOD",
-        "images": dict(image_counts),
-        "annotations": dict(box_counts),
-        "classes": list(NOD_CLASSES),
-        "source": str(source.resolve()),
-        "split_policy": "official RAW-NOD train/val/test; annotated images only",
-    }
-    (output / "preparation_manifest.json").write_text(json.dumps(manifest, indent=2))
-    print(json.dumps(manifest, indent=2))
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--dataset", choices=("dark_face", "llvip_visible", "nod"), required=True)
+        "--dataset", choices=("dark_face", "llvip_visible"), required=True)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=24)
@@ -218,10 +120,8 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     if args.dataset == "dark_face":
         dark_face(args.source, args.output, args.test_ratio, args.val_ratio, args.seed)
-    elif args.dataset == "llvip_visible":
-        llvip(args.source, args.output, args.val_ratio, args.seed)
     else:
-        nod(args.source, args.output)
+        llvip(args.source, args.output, args.val_ratio, args.seed)
     print(f"Prepared {args.dataset} at {args.output}")
 
 

@@ -15,6 +15,7 @@ This directory contains only compact artifacts that directly support the paper.
 | Tables 9--11 | `paper/tables/yolo11n/view_diversity.csv` |
 | WBF sensitivity figure | `wbf_sensitivity/` |
 | Validation-guided Pareto selection | `validation_selection/` |
+| Validation-selected shared-detector WBF comparison | `paper/tables/yolo11n/validation_selected_wbf.csv` |
 
 The included CSV files retain unrounded values. Numbers shown in the manuscript are formatted from these values.
 

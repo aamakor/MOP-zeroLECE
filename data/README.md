@@ -15,5 +15,3 @@ datasets/
 
 Each dataset directory is expected to contain `images/`, `Groundtruth/`, and `splits/` as appropriate. The paper's train and validation identifiers are retained under `data/splits/`. The test set is the remaining published evaluation partition described in the main README; it is never used for validation-guided representation selection.
 
-NOD is not part of this paper release.
-

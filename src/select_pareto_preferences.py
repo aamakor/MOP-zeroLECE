@@ -16,7 +16,7 @@ import pandas as pd
 
 from dataset_config import load_classes
 from detector_backend import ARCHITECTURES, load_detector
-from validation_guided_view_selection import (
+from evaluate_shared_detector_wbf_subsets import (
     evaluate,
     load_split_predictions,
     load_targets,
