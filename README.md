@@ -26,7 +26,7 @@ The main-paper image-diagnostic figure reports DARK FACE. Corresponding ExDark a
 | Table 5 | LE-CE architecture ablation on ExDark | `results/architecture_ablation/` | `src/architecture_ablation.py`, `src/ablation_model.py` |
 | Appendix compact-selection table | Held-out performance of the Raw-detector-screened compact Pareto subsets versus Raw and complete Pareto fusion | `results/validation_selection/compact_preference_selection_test.csv` | `src/evaluate_selected_pareto_test.py` |
 
-The committed CSV files contain the unrounded values behind the paper. Figure and table regeneration does not require copying the original multi-gigabyte experiment tree into Git.
+The committed CSV files contain the unrounded values behind the manuscript. Figure and table regeneration does not require copying the original multi-gigabyte experiment tree into Git.
 
 The validation-guided Pareto representation selection was conducted by
 `src/select_pareto_preferences.py` on the validation split without test-set
@@ -140,7 +140,7 @@ Checkpoints are required for direct inference. Enhanced-image archives avoid rer
 
 ### 1. Inspect reported results
 
-The compact aggregate CSV files required to inspect Figure 1 and Tables 1--11 are committed in `results/`. Reading these results does not require raw images or checkpoints.
+The compact aggregate CSV files required to inspect Figure 3 and Tables 1--13 are committed in `results/`. Reading these results does not require raw images or checkpoints.
 
 ### 2. Regenerate Figures and Tables 1--5
 
@@ -186,8 +186,8 @@ Run validation-guided selection only on the validation split. Test data must rem
 ## Result interpretation
 
 - `Raw` is the unenhanced input view.
-- `P0`--`P4` are five Pareto enhancement representations.
-- `Exposure_0.35`--`Exposure_0.65` are fixed-exposure control representations.
+- `Y0`--`Y4` are five Pareto enhancement representations.
+- `E_0.35`--`E_0.65` are fixed-exposure control representations.
 - Method-specific detectors are trained for one representation family.
 - The shared detector is trained with Raw, Pareto, and exposure views.
 - WBF combines predictions after detector inference; it does not combine images.
