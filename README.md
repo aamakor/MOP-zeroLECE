@@ -155,7 +155,7 @@ python src/compare_fusion_methods.py --help
 python src/architecture_ablation.py --help
 ```
 
-For Figure 3, use ExDark for the main-paper panel and generate DARK FACE and LLVIP-visible counterparts for the appendix. Tables 1, 2, and 4 are formatted from the retained aggregate CSV files; Table 3 uses the three dataset-specific fusion summaries; Table 5 uses the retained ExDark architecture-ablation summaries.
+For Figure 3, use DARK FACE for the main-paper panel and generate ExDark and LLVIP-visible counterparts for the appendix. Tables 1, 2, and 4 are formatted from the retained aggregate CSV files; Table 3 uses the three dataset-specific fusion summaries; Table 5 uses the retained ExDark architecture-ablation summaries.
 
 ### 3. Re-evaluate released outputs
 
