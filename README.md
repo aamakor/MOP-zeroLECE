@@ -14,7 +14,7 @@ This repository supports the paper's reported experiments on ExDark, DARK FACE, 
 
 ## Paper artifacts
 
-The main-paper image-diagnostic figure reports DARK FACE. Corresponding ExDark and LLVIP-visible panels are retained for the appendix. The following mapping covers Figure 1 and Tables 1--5; additional appendix tables are documented in [`results/README.md`](results/README.md).
+The main-paper image-diagnostic figure reports DARK FACE. Corresponding ExDark and LLVIP-visible panels are retained for the appendix. The following mapping covers Figure 3 and Tables 1--5; additional appendix tables are documented in [`results/README.md`](results/README.md).
 
 | Paper item | Claim supported | Committed source artifact | Regeneration code |
 |---|---|---|---|
@@ -155,7 +155,7 @@ python src/compare_fusion_methods.py --help
 python src/architecture_ablation.py --help
 ```
 
-For Figure 1, use ExDark for the main-paper panel and generate DARK FACE and LLVIP-visible counterparts for the appendix. Tables 1, 2, and 4 are formatted from the retained aggregate CSV files; Table 3 uses the three dataset-specific fusion summaries; Table 5 uses the retained ExDark architecture-ablation summaries.
+For Figure 3, use ExDark for the main-paper panel and generate DARK FACE and LLVIP-visible counterparts for the appendix. Tables 1, 2, and 4 are formatted from the retained aggregate CSV files; Table 3 uses the three dataset-specific fusion summaries; Table 5 uses the retained ExDark architecture-ablation summaries.
 
 ### 3. Re-evaluate released outputs
 

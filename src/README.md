@@ -70,8 +70,8 @@ have been fixed.
 
 The two selection scripts serve different stages. `select_pareto_preferences.py`
 implements the paper's Validation-Guided Pareto Representation Selection
-(Algorithm 1) and produces the reported ExDark P4, DARK FACE P1, and
-LLVIP-visible P4 choices. It uses one frozen Raw-trained detector, records
+(Algorithm 1) and produces the reported ExDark Y4, DARK FACE Y1, and
+LLVIP-visible Y4 choices. It uses one frozen Raw-trained detector, records
 preference metadata and marginal contributions, and never accesses the test
 split.
 `evaluate_shared_detector_wbf_subsets.py` is the validation-guided shared-detector
