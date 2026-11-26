@@ -14,18 +14,19 @@ This repository supports the paper's reported experiments on ExDark, DARK FACE, 
 
 ## Paper artifacts
 
-The main-paper image-diagnostic figure reports ExDark. Corresponding DARK FACE and LLVIP-visible panels are retained for the appendix. The following mapping covers Figure 1 and Tables 1--5; additional appendix tables are documented in [`results/README.md`](results/README.md).
+The main-paper image-diagnostic figure reports DARK FACE. Corresponding ExDark and LLVIP-visible panels are retained for the appendix. The following mapping covers Figure 1 and Tables 1--5; additional appendix tables are documented in [`results/README.md`](results/README.md).
 
 | Paper item | Claim supported | Committed source artifact | Regeneration code |
 |---|---|---|---|
-| Figure 1 | Image diagnostics for Pareto and fixed-exposure representations; ExDark is used in the main paper | `results/paper/tables/image_quality_metrics.csv` | `src/plot_quality_utility.py`, `src/plot_image_quality_and_complementarity.py` |
+| Figure 3 | Image diagnostics for Pareto and fixed-exposure representations; DARK FACE is used in the main paper | `results/paper/tables/image_quality_metrics.csv` | `src/plot_quality_utility.py`, `src/plot_image_quality_and_complementarity.py` |
 | Table 1 | Object-level complementary recovery under the shared YOLO11n detector | `results/paper/tables/yolo11n/shared_detector_exclusivity.csv` | `src/generate_paper_tables.py`, `src/plot_shared_complementarity.py` |
-| Table 2 | YOLO11n and RT-DETR-L downstream performance under method-specific and shared-detector protocols | `results/paper/tables/downstream_protocol_comparison.csv` | `src/generate_paper_tables.py` |
+| Table 2 | WBF retention, precision, recall, and false positives per image | `results/paper/tables/yolo11n/fusion_retention.csv` | `src/quantify_seed_wbf_gap.py`, `src/generate_paper_tables.py` |
 | Table 3 | Validation-set comparison of WBF, NMS, and Soft-NMS | `results/fusion_comparison/*/fusion_comparison_summary.csv` | `src/compare_fusion_methods.py` |
-| Table 4 | WBF retention, precision, recall, and false positives per image | `results/paper/tables/yolo11n/fusion_retention.csv` | `src/quantify_seed_wbf_gap.py`, `src/generate_paper_tables.py` |
+| Table 4 | YOLO11n and RT-DETR-L downstream performance under method-specific and shared-detector protocols | `results/paper/tables/downstream_protocol_comparison.csv` | `src/generate_paper_tables.py` |
 | Table 5 | LE-CE architecture ablation on ExDark | `results/architecture_ablation/` | `src/architecture_ablation.py`, `src/ablation_model.py` |
+| Appendix compact-selection table | Held-out performance of the Raw-detector-screened compact Pareto subsets versus Raw and complete Pareto fusion | `results/validation_selection/compact_preference_selection_test.csv` | `src/evaluate_selected_pareto_test.py` |
 
-The committed CSV files contain the unrounded values behind the manuscript. Figure and table regeneration does not require copying the original multi-gigabyte experiment tree into Git.
+The committed CSV files contain the unrounded values behind the paper. Figure and table regeneration does not require copying the original multi-gigabyte experiment tree into Git.
 
 The validation-guided Pareto representation selection was conducted by
 `src/select_pareto_preferences.py` on the validation split without test-set
@@ -36,9 +37,9 @@ tie-breaking rule. With the paper configuration, it selected:
 
 | Dataset | Selected view | Fusion views |
 |---|---:|---|
-| ExDark | `P4` | Raw + P4 |
-| DARK FACE | `P1` | Raw + P1 |
-| LLVIP-visible | `P4` | Raw + P4 |
+| ExDark | `Y4` | Raw + Y4 |
+| DARK FACE | `Y1` | Raw + Y1 |
+| LLVIP-visible | `Y4` | Raw + Y4 |
 
 The exact selection records are retained as
 `results/validation_selection/<dataset>/selected_preference_subset.json`; the
@@ -47,7 +48,16 @@ provide the remaining evidence for Algorithm 1. The separate
 `src/evaluate_shared_detector_wbf_subsets.py` script runs the later controlled
 shared-detector WBF subset experiment: it checks whether excluding weak or
 redundant views improves Pareto fusion, with Exposure selected at the same view
-budget. It is not the source of this P4/P1/P4 table.
+budget. It is not the source of this Y4/Y1/Y4 table.
+
+After selection, `src/evaluate_selected_pareto_test.py` evaluates each frozen
+Raw-plus-selected-view configuration once on the held-out test split using the
+same frozen Raw-trained detector and WBF settings. The consolidated comparison
+against Raw and complete five-view Pareto fusion is retained in
+`results/validation_selection/compact_preference_selection_test.csv`; the
+dataset-level JSON records are stored below each dataset's `held_out_test/`
+directory. Prediction caches remain external because they are reproducible and
+substantially larger than the reported metrics.
 
 The full selection evidence is retained in `results/validation_selection/`, including individual-view scores, subset search, marginal contributions, and the selected preference metadata.
 

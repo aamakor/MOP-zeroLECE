@@ -12,15 +12,25 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_EXPERIMENTS = ROOT / "experiments"
-DISPLAY_DATASETS = {"exdark": "ExDark", "dark_face": "DarkFace","llvip_visible": "LLVIP"}
+DISPLAY_DATASETS = {
+    "exdark": "ExDark",
+    "dark_face": "DarkFace",
+    "llvip_visible": "LLVIP",
+}
 PARETO_VIEWS = [f"P{i}" for i in range(5)]
-EXPOSURE_VIEWS = ["Exposure_0.35", "Exposure_0.45", "Exposure_0.50",
-                  "Exposure_0.60", "Exposure_0.65"]
+EXPOSURE_LEVELS = (0.35, 0.45, 0.50, 0.60, 0.65)
+EXPOSURE_VIEWS = [f"Exposure_{level:.2f}" for level in EXPOSURE_LEVELS]
+VIEW_DISPLAY = {
+    **{view: fr"$Y_{{{index}}}$" for index, view in enumerate(PARETO_VIEWS)},
+    **{view: fr"$E_{{{level:.2f}}}$"
+       for level, view in zip(EXPOSURE_LEVELS, EXPOSURE_VIEWS)},
+    "Raw": "Raw",
+}
 QUALITY_METHODS = {"Raw": "Raw"}
 QUALITY_METHODS.update({f"LECE_{view}": view for view in PARETO_VIEWS})
 QUALITY_METHODS.update({
-    f"LECE_Exposure{int(round(float(view.split('_')[1]) * 100)):03d}": view
-    for view in EXPOSURE_VIEWS
+    f"LECE_Exposure{int(round(level * 100)):03d}": view
+    for level, view in zip(EXPOSURE_LEVELS, EXPOSURE_VIEWS)
 })
 QUALITY_METRICS = [
     ("brisque_mean", "BRISQUE ↓"),

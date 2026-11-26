@@ -81,9 +81,17 @@ detector seed, it searches Pareto and Exposure subsets independently, assigns
 both methods the same validation-selected view budget, and evaluates each frozen
 subset once on the held-out test split.
 
+`evaluate_selected_pareto_test.py` performs the held-out evaluation associated
+with Algorithm 1. It reads the frozen output of `select_pareto_preferences.py`,
+reuses the recorded Raw-trained detector and WBF settings, and compares Raw,
+Raw plus the selected Pareto view, and optionally Raw plus all Pareto views. It
+does not repeat selection on the test split.
+
 | File | Purpose |
 |---|---|
 | `select_pareto_preferences.py` | Screens candidate Pareto preference branches with a frozen Raw-trained detector; caches validation predictions, evaluates Raw-plus-Pareto subsets, and selects the smallest near-optimal subset without test access. |
+| `evaluate_selected_pareto_test.py` | Evaluates a frozen Raw-detector-screened Pareto selection once on test and optionally compares it with complete Pareto fusion under the same detector and WBF settings. |
+| `validation_guided_view_selection.py` | Provides the cached per-view inference, WBF evaluation, and metric utilities used by the compact preference selector and held-out evaluator; it also retains the earlier shared-detector subset-selection entry point. |
 | `evaluate_shared_detector_wbf_subsets.py` | Runs the controlled shared-detector WBF subset experiment across seeds; checks Pareto and Exposure view contributions, selects both methods at a common validation budget, and evaluates the fixed subsets once on test. |
 | `wbf_ensemble.py` | Combines predictions with weighted boxes fusion, NMS, or Soft-NMS. |
 | `compare_fusion_methods.py` | Compares direct Raw inference, NMS, Soft-NMS, and WBF on shared-detector validation predictions. |
