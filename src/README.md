@@ -63,7 +63,7 @@ have been fixed.
 
 | File | Purpose |
 |---|---|
-| `prepare_lowlight_dataset.py` | Converts DARK FACE and LLVIP-visible into the expected project layout and writes split IDs. |
+| `prepare_lowlight_dataset.py` | Converts DarkFace and LLVIP into the expected project layout and writes split IDs. |
 | `creatYoloData.py` | Converts source annotations and images into YOLO-format datasets and shared splits. |
 | `prepare_enhancement_cache.py` | Builds a lossless 256x256 image cache for faster enhancement training. |
 | `extract_enhanced.py` | Applies trained enhancement checkpoints and writes ready-to-use YOLO datasets. |
@@ -73,8 +73,8 @@ have been fixed.
 
 The two selection scripts serve different stages. `select_pareto_preferences.py`
 implements the paper's Validation-Guided Pareto Representation Selection
-(Algorithm 1) and produces the reported ExDark Y4, DARK FACE Y1, and
-LLVIP-visible Y4 choices. It uses one frozen Raw-trained detector, records
+(Algorithm 1) and produces the reported ExDark Y4, DarkFace Y1, and
+LLVIP Y4 choices. It uses one frozen Raw-trained detector, records
 preference metadata and marginal contributions, and never accesses the test
 split.
 `evaluate_shared_detector_wbf_subsets.py` is the validation-guided shared-detector
@@ -94,7 +94,7 @@ the test split.
 | File | Purpose |
 |---|---|
 | `select_pareto_preferences.py` | Screens candidate Pareto preference branches with a frozen Raw-trained detector; caches validation predictions, evaluates Raw-plus-Pareto subsets, and selects the smallest near-optimal subset without test access. |
-| `train_compact_pareto_detectors.py` | Trains three-seed compact detectors on the validation-selected balanced Raw+Y4, Raw+Y1, and Raw+Y4 schedules for ExDark, DARK FACE, and LLVIP-visible, respectively, and aggregates their held-out results. |
+| `train_compact_pareto_detectors.py` | Trains three-seed compact detectors on the validation-selected balanced Raw+Y4, Raw+Y1, and Raw+Y4 schedules for ExDark, DarkFace, and LLVIP, respectively, and aggregates their held-out results. |
 | `evaluate_selected_pareto_test.py` | Evaluates a fixed selected Pareto view with a supplied detector checkpoint and WBF settings; the compact-training workflow uses it for held-out test evaluation without reselection. |
 | `validation_guided_view_selection.py` | Provides the cached per-view inference, WBF evaluation, and metric utilities used by the compact preference selector and held-out evaluator; it also retains the earlier shared-detector subset-selection entry point. |
 | `evaluate_shared_detector_wbf_subsets.py` | Runs the controlled shared-detector WBF subset experiment across seeds; checks Pareto and Exposure view contributions, selects both methods at a common validation budget, and evaluates the fixed subsets once on test. |

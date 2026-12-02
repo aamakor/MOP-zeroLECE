@@ -2,7 +2,7 @@
 
 Code and compact reproducibility artifacts for detection-aware low-light enhancement with Pareto and fixed-exposure representations.
 
-This repository supports the paper's reported experiments on ExDark, DARK FACE, and LLVIP-visible. Raw datasets, enhanced-image collections, model checkpoints, and prediction caches are intentionally stored outside Git because of their size and licensing constraints.
+This repository supports the paper's reported experiments on ExDark, DarkFace, and LLVIP. Raw datasets, enhanced-image collections, model checkpoints, and prediction caches are intentionally stored outside Git because of their size and licensing constraints.
 
 ## What is included
 
@@ -14,11 +14,11 @@ This repository supports the paper's reported experiments on ExDark, DARK FACE, 
 
 ## Paper artifacts
 
-The main-paper image-diagnostic figure reports DARK FACE. Corresponding ExDark and LLVIP-visible panels are retained for the appendix. The following mapping covers Figures 3--4 and Tables 1--5; additional appendix tables are documented in [`results/README.md`](results/README.md).
+The main-paper image-diagnostic figure reports DarkFace. Corresponding ExDark and LLVIP panels are retained for the appendix. The following mapping covers Figures 3--4 and Tables 1--5; additional appendix tables are documented in [`results/README.md`](results/README.md).
 
 | Paper item | Claim supported | Committed source artifact | Regeneration code |
 |---|---|---|---|
-| Figure 3 | Image diagnostics for Pareto and fixed-exposure representations; DARK FACE is used in the main paper | `results/paper/tables/image_quality_metrics.csv` | `src/plot_quality_utility.py`, `src/plot_image_quality_and_complementarity.py` |
+| Figure 3 | Image diagnostics for Pareto and fixed-exposure representations; DarkFace is used in the main paper | `results/paper/tables/image_quality_metrics.csv` | `src/plot_quality_utility.py`, `src/plot_image_quality_and_complementarity.py` |
 | Figure 4 | Qualitative ExDark example comparing Raw, Pareto-family, and fixed-exposure-family object recovery | `results/paper/figures/figure4_qualitative_pareto_vs_exposure.png` | `src/plot_qualitative_recovery_example.py` |
 | Table 1 | Object-level complementary recovery under the shared YOLO11n detector | `results/paper/tables/yolo11n/shared_detector_exclusivity.csv` | `src/generate_paper_tables.py`, `src/plot_shared_complementarity.py` |
 | Table 2 | WBF retention, precision, recall, and false positives per image | `results/paper/tables/yolo11n/fusion_retention.csv` | `src/quantify_seed_wbf_gap.py`, `src/generate_paper_tables.py` |
@@ -49,8 +49,8 @@ tie-breaking rule. With the paper configuration, it selected:
 | Dataset | Selected view | Fusion views |
 |---|---:|---|
 | ExDark | `Y4` | Raw + Y4 |
-| DARK FACE | `Y1` | Raw + Y1 |
-| LLVIP-visible | `Y4` | Raw + Y4 |
+| DarkFace | `Y1` | Raw + Y1 |
+| LLVIP | `Y4` | Raw + Y4 |
 
 The exact selection records are retained as
 `results/validation_selection/<dataset>/selected_preference_subset.json`; the
@@ -63,8 +63,8 @@ budget. It is not the source of this Y4/Y1/Y4 table.
 
 After selection, `src/train_compact_pareto_detectors.py` trains three-seed
 compact detectors using balanced Raw+selected-representation schedules. The
-selected configurations are Raw+Y4 for ExDark, Raw+Y1 for DARK FACE, and Raw+Y4
-for LLVIP-visible. `src/evaluate_selected_pareto_test.py` then evaluates each
+selected configurations are Raw+Y4 for ExDark, Raw+Y1 for DarkFace, and Raw+Y4
+for LLVIP. `src/evaluate_selected_pareto_test.py` then evaluates each
 compact detector on the held-out test split using Raw plus its selected view and
 fixed WBF settings. Table 12 combines those results with the existing Raw-only
 and complete Raw+Y0--Y4 downstream protocols in
@@ -91,7 +91,7 @@ For exact CUDA-enabled PyTorch installation, follow the PyTorch instructions mat
 
 ## Datasets
 
-Download ExDark, DARK FACE, and LLVIP from their official providers. The raw images are not redistributed here. Follow [`data/README.md`](data/README.md), then place the data under:
+Download ExDark, DarkFace, and LLVIP from their official providers. The raw images are not redistributed here. Follow [`data/README.md`](data/README.md), then place the data under:
 
 ```text
 datasets/exdark/
@@ -104,8 +104,8 @@ The paper split counts are:
 | Dataset | Train | Validation | Test |
 |---|---:|---:|---:|
 | ExDark | 3,000 | 1,800 | 2,563 |
-| DARK FACE | 3,187 | 1,913 | 900 |
-| LLVIP-visible | 7,515 | 4,510 | 3,463 |
+| DarkFace | 3,187 | 1,913 | 900 |
+| LLVIP | 7,515 | 4,510 | 3,463 |
 
 ## External artifacts
 
@@ -118,7 +118,7 @@ requires:
 | Archive | Contents | Needed for |
 |---|---|---|
 | `mop-zerolece-checkpoints.zip` | Pareto and exposure enhancement checkpoints, ExDark architecture-ablation checkpoints, and successful YOLO11n/RT-DETR-L `best.pt` detector weights | Inference from released models and checkpoint-based evaluation |
-| `mop-zerolece-enhanced-images.zip` | Five Pareto and five fixed-exposure image views for ExDark, DARK FACE, and LLVIP-visible | Detector evaluation without rerunning enhancement |
+| `mop-zerolece-enhanced-images.zip` | Five Pareto and five fixed-exposure image views for ExDark, DarkFace, and LLVIP | Detector evaluation without rerunning enhancement |
 | `mop-zerolece-prediction-cache.zip` | Saved detector predictions used by validation-guided selection | Optional selection/WBF analysis without repeating inference |
 | `mop-zerolece-baseline-outputs.zip` | Zero-DCE, Zero-DCE++, EnlightenGAN, and Retinexformer outputs | Recomputing the external LLIE comparisons used by Tables 7 and 8 |
 | `mop-zerolece-paper-results.zip` | Compact paper tables, figures, split IDs, and validation evidence | Offline inspection of the reported paper results |
@@ -170,7 +170,7 @@ python src/compare_fusion_methods.py --help
 python src/architecture_ablation.py --help
 ```
 
-For Figure 3, use DARK FACE for the main-paper panel and generate ExDark and LLVIP-visible counterparts for the appendix. Tables 1, 2, and 4 are formatted from the retained aggregate CSV files; Table 3 uses the three dataset-specific fusion summaries; Table 5 uses the retained ExDark architecture-ablation summaries.
+For Figure 3, use DarkFace for the main-paper panel and generate ExDark and LLVIP counterparts for the appendix. Tables 1, 2, and 4 are formatted from the retained aggregate CSV files; Table 3 uses the three dataset-specific fusion summaries; Table 5 uses the retained ExDark architecture-ablation summaries.
 
 ### 3. Re-evaluate released outputs
 
