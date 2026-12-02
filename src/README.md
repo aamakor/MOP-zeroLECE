@@ -31,11 +31,14 @@ A full experiment normally follows this order:
 4. Export enhanced views with `extract_enhanced.py`.
 5. Train and evaluate detector variants with `yolo_seed_runs.py`,
    `rtdetr_pipeline.py`, or `shared_detector_experiment.py`.
-6. Run the final, seed-specific Pareto-versus-Exposure subset selection and
+6. Train the validation-selected compact Pareto protocols with
+   `train_compact_pareto_detectors.py` and evaluate their fixed inference views
+   with `evaluate_selected_pareto_test.py`.
+7. Run the final, seed-specific Pareto-versus-Exposure subset selection and
    held-out test evaluation with `evaluate_shared_detector_wbf_subsets.py`.
    Evaluate fusion alternatives with `wbf_ensemble.py` and
    `compare_fusion_methods.py`.
-7. Create aggregate tables and figures with the reporting scripts described
+8. Create aggregate tables and figures with the reporting scripts described
    below.
 
 Validation-guided selection and fusion-parameter tuning must use only the
@@ -81,16 +84,18 @@ detector seed, it searches Pareto and Exposure subsets independently, assigns
 both methods the same validation-selected view budget, and evaluates each frozen
 subset once on the held-out test split.
 
-`evaluate_selected_pareto_test.py` performs the held-out evaluation associated
-with Algorithm 1. It reads the frozen output of `select_pareto_preferences.py`,
-reuses the recorded Raw-trained detector and WBF settings, and compares Raw,
-Raw plus the selected Pareto view, and optionally Raw plus all Pareto views. It
-does not repeat selection on the test split.
+`train_compact_pareto_detectors.py` reads the frozen Algorithm 1 selections and
+trains new detectors using balanced Raw+selected-representation schedules over
+seeds 0, 1, and 2. `evaluate_selected_pareto_test.py` is used by that workflow
+to evaluate each compact-trained detector once on the held-out test split with
+the fixed selected view and WBF settings. Neither script repeats selection on
+the test split.
 
 | File | Purpose |
 |---|---|
 | `select_pareto_preferences.py` | Screens candidate Pareto preference branches with a frozen Raw-trained detector; caches validation predictions, evaluates Raw-plus-Pareto subsets, and selects the smallest near-optimal subset without test access. |
-| `evaluate_selected_pareto_test.py` | Evaluates a frozen Raw-detector-screened Pareto selection once on test and optionally compares it with complete Pareto fusion under the same detector and WBF settings. |
+| `train_compact_pareto_detectors.py` | Trains three-seed compact detectors on the validation-selected balanced Raw+Y4, Raw+Y1, and Raw+Y4 schedules for ExDark, DARK FACE, and LLVIP-visible, respectively, and aggregates their held-out results. |
+| `evaluate_selected_pareto_test.py` | Evaluates a fixed selected Pareto view with a supplied detector checkpoint and WBF settings; the compact-training workflow uses it for held-out test evaluation without reselection. |
 | `validation_guided_view_selection.py` | Provides the cached per-view inference, WBF evaluation, and metric utilities used by the compact preference selector and held-out evaluator; it also retains the earlier shared-detector subset-selection entry point. |
 | `evaluate_shared_detector_wbf_subsets.py` | Runs the controlled shared-detector WBF subset experiment across seeds; checks Pareto and Exposure view contributions, selects both methods at a common validation budget, and evaluates the fixed subsets once on test. |
 | `wbf_ensemble.py` | Combines predictions with weighted boxes fusion, NMS, or Soft-NMS. |
@@ -128,6 +133,7 @@ does not repeat selection on the test split.
 | `plot_image_quality_and_complementarity.py` | Creates separate image-quality and shared-detector complementarity figures. |
 | `plot_shared_complementarity.py` | Plots shared-detector object-recovery summaries. |
 | `plot_wbf_sensitivity_heatmap.py` | Turns a WBF validation sweep into four publication-ready heat maps. |
+| `plot_qualitative_recovery_example.py` | Reproduces Figure 4, the qualitative ExDark Raw/Pareto/Exposure object-recovery example. |
 
 ## Imported models and utilities
 

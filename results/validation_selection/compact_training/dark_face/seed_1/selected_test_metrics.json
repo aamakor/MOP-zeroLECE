@@ -1,0 +1,38 @@
+{
+  "selection_file": "/cephfs/users/amakor/projects/zero_image_illumination/MOP_zeroLECE/experiments/dark_face/pareto/preference_selection/selected_preference_subset.json",
+  "selection_split": "validation",
+  "evaluation_split": "test",
+  "architecture": "yolo11n",
+  "model_path": "/cephfs/users/amakor/projects/zero_image_illumination/MOP_zeroLECE/experiments/dark_face/pareto/yolo/training/compact_selected/seeds/seed_1/raw_P1/balanced_schedule/yolo11/weights/best.pt",
+  "selected_views": [
+    "P1"
+  ],
+  "fusion_views": [
+    "Raw",
+    "P1"
+  ],
+  "wbf": {
+    "iou": 0.55,
+    "candidate_score": 0.001,
+    "equal_weights": true,
+    "class_wise": true
+  },
+  "raw_test_metrics": {
+    "mAP50": 0.45359882712364197,
+    "mAP50_95": 0.1854071170091629,
+    "precision": 0.6884920634920635,
+    "recall": 0.4138068106532397,
+    "recovered_GT": 3123,
+    "false_positives": 1413
+  },
+  "selected_test_metrics": {
+    "mAP50": 0.44547075033187866,
+    "mAP50_95": 0.17445698380470276,
+    "precision": 0.801798800799467,
+    "recall": 0.3189346760302107,
+    "recovered_GT": 2407,
+    "false_positives": 595
+  },
+  "all_pareto_views": null,
+  "all_view_test_metrics": null
+}

@@ -169,3 +169,12 @@ experiments/llvip_visible/shared/rtdetr_l/yolo/training/seeds/seed_2/raw_pareto_
 experiments/llvip_visible/shared/yolo/training/seeds/seed_0/raw_pareto_exposure/balanced_families/yolo11/weights/best.pt
 experiments/llvip_visible/shared/yolo/training/seeds/seed_1/raw_pareto_exposure/balanced_families/yolo11/weights/best.pt
 experiments/llvip_visible/shared/yolo/training/seeds/seed_2/raw_pareto_exposure/balanced_families/yolo11/weights/best.pt
+experiments/exdark/pareto/yolo/training/compact_selected/seeds/seed_0/raw_P4/balanced_schedule/yolo11/weights/best.pt
+experiments/exdark/pareto/yolo/training/compact_selected/seeds/seed_1/raw_P4/balanced_schedule/yolo11/weights/best.pt
+experiments/exdark/pareto/yolo/training/compact_selected/seeds/seed_2/raw_P4/balanced_schedule/yolo11/weights/best.pt
+experiments/dark_face/pareto/yolo/training/compact_selected/seeds/seed_0/raw_P1/balanced_schedule/yolo11/weights/best.pt
+experiments/dark_face/pareto/yolo/training/compact_selected/seeds/seed_1/raw_P1/balanced_schedule/yolo11/weights/best.pt
+experiments/dark_face/pareto/yolo/training/compact_selected/seeds/seed_2/raw_P1/balanced_schedule/yolo11/weights/best.pt
+experiments/llvip_visible/pareto/yolo/training/compact_selected/seeds/seed_0/raw_P4/balanced_schedule/yolo11/weights/best.pt
+experiments/llvip_visible/pareto/yolo/training/compact_selected/seeds/seed_1/raw_P4/balanced_schedule/yolo11/weights/best.pt
+experiments/llvip_visible/pareto/yolo/training/compact_selected/seeds/seed_2/raw_P4/balanced_schedule/yolo11/weights/best.pt
