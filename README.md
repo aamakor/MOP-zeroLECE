@@ -215,11 +215,7 @@ Run validation-guided selection only on the validation split. Test data must rem
 - GPU, CUDA, and library-version differences can introduce small numerical differences.
 - External LLIE baseline outputs are required to recompute Tables 7 and 8 from images.
 
-## Citation and license
+## Citation
 
-For the released checkpoints, generated images, prediction caches, baseline
-outputs, and paper-result package, cite the Zenodo archive collection:
-[10.5281/zenodo.24410324](https://doi.org/10.5281/zenodo.24410324).
 
-Citation metadata and the software license will be added after the paper's final bibliographic information and the author's license choice are confirmed.
 
