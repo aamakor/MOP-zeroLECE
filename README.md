@@ -115,7 +115,7 @@ The paper uses 3,000/1,800/2,563 train/validation/test images for ExDark,
 
 Large generated files are hosted on Zenodo because datasets, enhanced images,
 checkpoints, and prediction caches do not belong in Git:
-**[MOP-ZeroLECE archives (DOI: 10.5281/zenodo.24410324)](https://doi.org/10.5281/zenodo.24410324)**.
+**[MOP-ZeroLECE archives (DOI: 10.5281/zenodo.24756498)](https://doi.org/10.5281/zenodo.24756498)**.
 
 - `mop-zerolece-checkpoints.zip` restores enhancement and detector checkpoints.
 - `mop-zerolece-enhanced-images.zip` restores the five Pareto and five
@@ -140,7 +140,7 @@ python -m zipfile -e mop-zerolece-checkpoints.zip .
 
 The unrounded aggregate values used in the manuscript are committed under
 [`results/`](results/README.md). The detailed mapping for Figures 3--4 and
-Tables I--XIII is kept in that directory.
+Tables I--XIII is kept in that directory rather than duplicated here.
 
 ### Regenerate tables and figures
 
