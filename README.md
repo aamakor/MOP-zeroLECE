@@ -1,6 +1,6 @@
 # MOP-ZeroLECE
 
-Code and compact reproducibility artifacts for detection-aware low-light enhancement with Pareto and fixed-exposure representations.
+Code and compact reproducibility artifacts for the paper "Multiobjective preference approach to complementary low light image enhancement for object detection".
 
 This repository supports the paper's reported experiments on ExDark, DarkFace, and LLVIP. Raw datasets, enhanced-image collections, model checkpoints, and prediction caches are intentionally stored outside Git because of their size and licensing constraints.
 
