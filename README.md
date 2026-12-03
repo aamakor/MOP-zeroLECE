@@ -1,7 +1,6 @@
 # MOP-ZeroLECE
 
-Code and reproducibility artifacts for *Multiobjective preference approach to
-complementary low-light image enhancement for object detection*.
+Code and reproducibility artifacts for *Preference-guided Pareto enhancement for complementary low-light object detection*.
 
 MOP-ZeroLECE uses a detector-aware LE–CE enhancement architecture to produce
 multiple Pareto representations of a low-light image. The representations are
