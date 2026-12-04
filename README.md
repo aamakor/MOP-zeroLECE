@@ -191,9 +191,11 @@ guide documents every entry point and output:
 
 ## Citation
 
+```
 @article{Amakor2026,
   author = {Amakor,  Augustina C. and Peitz,  Sebastian},
   title = {Preference-guided Pareto enhancement for complementary low-light object detection},
   journal={arXiv preprint arXiv:2612.06155},
   year = {2026}
 }
+```
